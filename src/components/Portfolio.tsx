@@ -18,6 +18,7 @@ import {
   skills,
   stats,
 } from "@/data/profile";
+import { asset } from "@/lib/asset";
 
 type Section = "about" | "work" | "projects" | "skills";
 
@@ -153,7 +154,7 @@ export default function Portfolio() {
 
       <section className="hero">
         <div className="hero_skyline" aria-hidden="true">
-          <img src="/cn-skyline.jpg" alt="" />
+          <img src={asset("/cn-skyline.jpg")} alt="" />
         </div>
         <div className="hero_copy">
           <p className="eyebrow">
@@ -197,13 +198,13 @@ export default function Portfolio() {
           <span className="hud hud_tr" />
           <span className="hud hud_bl" />
           <span className="hud hud_br" />
-          <img src="/profilePic.png?v=source2" alt="Chinese professional team standing in front of the Chinese flag" />
+          <img src={asset("/profilePic.png?v=source2")} alt="Chinese professional team standing in front of the Chinese flag" />
           <p>{profile.firstname} {profile.lastname}</p>
         </Reveal>
       </section>
 
       <section className="city_band" aria-label="Modern Chinese technology architecture">
-        <img src="/cn-campus.jpg" alt="Modern Chinese technology campus with lattice screens and glass towers" />
+        <img src={asset("/cn-campus.jpg")} alt="Modern Chinese technology campus with lattice screens and glass towers" />
         <div className="city_band_copy">
           <p className="kicker">现代建筑 · 科技园区</p>
           <h2>Built for the next skyline.</h2>
@@ -304,7 +305,7 @@ export default function Portfolio() {
           {visibleProjects.map((project, index) => (
             <Reveal as="article" className="project" delay={index * 70} key={project.title}>
               <div className="project_media">
-                <img src={project.image} alt={project.title} />
+                <img src={asset(project.image)} alt={project.title} />
               </div>
               <div className="project_body">
                 <p className="project_index">{String(index + 1).padStart(2, "0")}</p>
@@ -317,7 +318,7 @@ export default function Portfolio() {
                 </div>
                 <div className="project_links">
                   {project.demoLink ? (
-                    <a href={project.demoLink} target="_blank" rel="noreferrer">
+                    <a href={asset(project.demoLink)} target="_blank" rel="noreferrer">
                       Live product
                     </a>
                   ) : null}
@@ -368,7 +369,7 @@ export default function Portfolio() {
               <div className="skill_row">
                 {group.skills.map((item) => (
                   <div className="skill" key={item.skill}>
-                    <img src={item.image} alt="" />
+                    <img src={asset(item.image)} alt="" />
                     <span>{item.skill}</span>
                   </div>
                 ))}
@@ -380,7 +381,7 @@ export default function Portfolio() {
 
       <footer className="footer">
         <div className="footer_lattice" aria-hidden="true">
-          <img src="/cn-lattice.jpg" alt="" />
+          <img src={asset("/cn-lattice.jpg")} alt="" />
         </div>
         <div className="footer_row">
           <p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
+import { asset } from "@/lib/asset";
 
 const sans = Noto_Sans_SC({
   subsets: ["latin"],
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   description: profile.summary,
   keywords: [profile.firstname, profile.lastname, profile.role, "AI", "Full-stack"],
   authors: [{ name: `${profile.firstname} ${profile.lastname}` }],
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: asset("/favicon.ico") },
 };
 
 export default function RootLayout({
@@ -30,7 +31,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body className={`${sans.variable} ${serif.variable}`}>{children}</body>
+      <body
+        className={`${sans.variable} ${serif.variable}`}
+        style={{ ["--lattice-image" as string]: `url("${asset("/cn-lattice.jpg")}")` }}
+      >
+        {children}
+      </body>
     </html>
   );
 }

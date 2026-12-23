@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getNormalSite, normalSites } from "@/data/normalSites";
+import { asset } from "@/lib/asset";
+
+export const dynamicParams = false;
 
 type SitePageProps = {
   params: Promise<{ slug: string }>;
@@ -69,7 +72,7 @@ export default async function NormalSitePage({ params }: SitePageProps) {
         <p>{site.address}</p>
         <p>{site.hours}</p>
         <p>{site.phone}</p>
-        <a href="/">Back to portfolio</a>
+        <a href={asset("/")}>Back to portfolio</a>
       </section>
     </main>
   );
